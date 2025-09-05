@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/images/favicon-32x32.png"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/src/style.css" rel="stylesheet" />
+    <title>Frontend Mentor | Password generator app</title>
+  </head>
+  <body class="bg-grey-950 min-h-screen content-center">
+    <main class="w-full max-w-85.75 mx-auto md:max-w-135 md:max-h-174">
+      <h1 class="text-grey-600 text-preset-4 mb-4 text-center md:mb-8">
+        Password Generator
+      </h1>
+      <div
+        class="bg-grey-800 flex items-center justify-between p-4 mb-4 md:px-8 md:py-6"
+      >
+        <p id="genPassword" class="text-grey-700 text-preset-2">P4$5W0rD!</p>
+        <div class="flex items-center justify-center gap-4">
+          <span
+            id="copyText"
+            class="text-green-200 text-preset-3 uppercase hidden"
+            >Copied</span
+          >
+          <button
+            id="copyBtn"
+            type="button"
+            class="fill-green-200 hover:cursor-pointer hover:fill-white active:fill-white"
+          >
+            <svg width="21" height="24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M20.341 3.091 17.909.659A2.25 2.25 0 0 0 16.319 0H8.25A2.25 2.25 0 0 0 6 2.25V4.5H2.25A2.25 2.25 0 0 0 0 6.75v15A2.25 2.25 0 0 0 2.25 24h10.5A2.25 2.25 0 0 0 15 21.75V19.5h3.75A2.25 2.25 0 0 0 21 17.25V4.682a2.25 2.25 0 0 0-.659-1.591ZM12.469 21.75H2.53a.281.281 0 0 1-.281-.281V7.03a.281.281 0 0 1 .281-.281H6v10.5a2.25 2.25 0 0 0 2.25 2.25h4.5v1.969a.282.282 0 0 1-.281.281Zm6-4.5H8.53a.281.281 0 0 1-.281-.281V2.53a.281.281 0 0 1 .281-.281H13.5v4.125c0 .621.504 1.125 1.125 1.125h4.125v9.469a.282.282 0 0 1-.281.281Zm.281-12h-3v-3h.451c.075 0 .147.03.2.082L18.667 4.6a.283.283 0 0 1 .082.199v.451Z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div
+        class="bg-grey-800 flex flex-col items-center justify-between p-4 md:px-8 md:py-6"
+      >
+        <div class="w-full">
+          <div class="flex items-center justify-between">
+            <p class="text-grey-200 text-preset-4">Character Length</p>
+            <p id="charLengthText" class="text-green-200 text-preset-2">0</p>
+          </div>
+          <input
+            type="range"
+            name="charLength"
+            id="charLength"
+            min="0"
+            max="20"
+            value="0"
+            class="slider slider-thumb"
+          />
+        </div>
+        <div class="my-8 w-full">
+          <div class="grid gap-4">
+            <label
+              for="IncludeUpper"
+              class="flex items-center gap-4 cursor-pointer hover:[&>div]:border-green-200"
+            >
+              <input
+                type="checkbox"
+                name="IncludeUpper"
+                id="IncludeUpper"
+                value="upper"
+                class="peer hidden"
+              />
+
+              <div
+                class="w-5 h-5 flex items-center justify-center border-2 border-white peer-checked:bg-green-200 peer-checked:border-green-200 peer-checked:[&>svg]:block"
+              >
+                <svg
+                  width="14"
+                  height="12"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="hidden"
+                >
+                  <path
+                    stroke="#18171F"
+                    stroke-width="3"
+                    fill="none"
+                    d="M1 5.607 4.393 9l8-8"
+                  />
+                </svg>
+              </div>
+              <span class="text-grey-200 text-preset-4"
+                >Include Uppercase Letters</span
+              >
+            </label>
+
+            <label
+              for="IncludeLower"
+              class="flex items-center gap-4 cursor-pointer hover:[&>div]:border-green-200"
+            >
+              <input
+                type="checkbox"
+                name="IncludeLower"
+                id="IncludeLower"
+                value="lower"
+                class="peer hidden"
+              />
+
+              <div
+                class="w-5 h-5 flex items-center justify-center border-2 border-white peer-checked:bg-green-200 peer-checked:border-green-200 peer-checked:[&>svg]:block"
+              >
+                <svg
+                  width="14"
+                  height="12"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="hidden"
+                >
+                  <path
+                    stroke="#18171F"
+                    stroke-width="3"
+                    fill="none"
+                    d="M1 5.607 4.393 9l8-8"
+                  />
+                </svg>
+              </div>
+              <span class="text-grey-200 text-preset-4"
+                >Include Lowercase Letters</span
+              >
+            </label>
+
+            <label
+              for="IncludeNumber"
+              class="flex items-center gap-4 cursor-pointer hover:[&>div]:border-green-200"
+            >
+              <input
+                type="checkbox"
+                name="IncludeNumber"
+                id="IncludeNumber"
+                value="numbers"
+                class="peer hidden"
+              />
+
+              <div
+                class="w-5 h-5 flex items-center justify-center border-2 border-white peer-checked:bg-green-200 peer-checked:border-green-200 peer-checked:[&>svg]:block"
+              >
+                <svg
+                  width="14"
+                  height="12"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="hidden"
+                >
+                  <path
+                    stroke="#18171F"
+                    stroke-width="3"
+                    fill="none"
+                    d="M1 5.607 4.393 9l8-8"
+                  />
+                </svg>
+              </div>
+              <span class="text-grey-200 text-preset-4">Include Numbers</span>
+            </label>
+
+            <label
+              for="IncludeSymbols"
+              class="flex items-center gap-4 cursor-pointer hover:[&>div]:border-green-200"
+            >
+              <input
+                type="checkbox"
+                name="IncludeSymbols"
+                id="IncludeSymbols"
+                value="symbols"
+                class="peer hidden"
+              />
+
+              <div
+                class="w-5 h-5 flex items-center justify-center border-2 border-white peer-checked:bg-green-200 peer-checked:border-green-200 peer-checked:[&>svg]:block"
+              >
+                <svg
+                  width="14"
+                  height="12"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="hidden"
+                >
+                  <path
+                    stroke="#18171F"
+                    stroke-width="3"
+                    fill="none"
+                    d="M1 5.607 4.393 9l8-8"
+                  />
+                </svg>
+              </div>
+              <span class="text-grey-200 text-preset-4">Include Symbols</span>
+            </label>
+          </div>
+        </div>
+        <div
+          class="flex text-white p-4 w-full bg-grey-850 justify-between items-center"
+        >
+          <p class="text-preset-3 text-grey-600">STRENGTH</p>
+          <div class="flex gap-4">
+            <p id="levelText" class="text-preset-2 uppercase"></p>
+            <div id="level" class="flex gap-1.5">
+              <div class="w-2.5 h-7 border-2"></div>
+              <div class="w-2.5 h-7 border-2"></div>
+              <div class="w-2.5 h-7 border-2"></div>
+              <div class="w-2.5 h-7 border-2"></div>
+            </div>
+          </div>
+        </div>
+        <button
+          id="generate"
+          type="button"
+          class="bg-green-200 flex items-center justify-center w-full p-4 mt-4 gap-4 text-grey-800 text-preset-4 uppercase btn-hover-active"
+        >
+          <p class="mt-0.25">Generate</p>
+          <svg width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="m5.106 12 6-6-6-6-1.265 1.265 3.841 3.84H.001v1.79h7.681l-3.841 3.84z"
+            />
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

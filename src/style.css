@@ -1,0 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-jetbranins-mono: "JetBrains Mono", monospace;
+
+  --color-grey-200: #e6e5ea;
+  --color-grey-600: #817d92;
+  --color-grey-700: #54535b;
+  --color-grey-800: #24232c;
+  --color-grey-850: #18171f;
+  --color-grey-900: #14131b;
+  --color-grey-950: #08070b;
+
+  --color-green-200: #a4ffaf;
+
+  --color-yellow-300: #f8cd65;
+
+  --color-orange-400: #fb7c58;
+
+  --color-red-500: #f64a4a;
+
+  --gradient-orange-pink: linear-gradient(to right, #14131b, #08070b);
+}
+
+@utility text-preset-1 {
+  font-family: var(--font-jetbranins-mono);
+  font-size: 32px;
+  line-height: 42px;
+  font-weight: 700;
+}
+@utility text-preset-2 {
+  font-family: var(--font-jetbranins-mono);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+@utility text-preset-3 {
+  font-family: var(--font-jetbranins-mono);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+}
+@utility text-preset-4 {
+  font-family: var(--font-jetbranins-mono);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+@utility slider {
+  @apply w-full h-2 bg-grey-850 appearance-none cursor-pointer;
+}
+
+@utility slider-thumb {
+  &::-webkit-slider-thumb {
+    @apply appearance-none w-7 h-7 rounded-full bg-grey-200 cursor-pointer;
+  }
+  &::-moz-range-thumb {
+    @apply w-7 h-7 rounded-full bg-grey-200  cursor-pointer;
+  }
+}
+
+@utility custom-checkbox {
+  ::before {
+    @apply content-[''] w-5 h-5 border border-white bg-white;
+  }
+}
+
+@utility btn-hover-active {
+  &:hover,
+  &:active {
+    @apply bg-grey-800 border-2 border-green-200 cursor-pointer text-green-200 fill-green-200;
+  }
+}
